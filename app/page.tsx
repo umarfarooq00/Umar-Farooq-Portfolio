@@ -29,7 +29,11 @@ const HOME_QUERY = `{
   "video": ${GET_VIDEO},
   "services": ${GET_OUR_SERVICES},
   "projects": ${GET_OUR_PROJECTS},
-  "extra": ${GET_EXTRA_SECTION}
+  "extra": ${GET_EXTRA_SECTION},
+  "heroStats": {
+    "experience": *[_type == "siteAboutUs"][0].experienceText,
+    "projectCount": count(*[_type == "siteAllProjects"][0].projects)
+  }
 }`
 
 type HomeData = {
@@ -42,6 +46,7 @@ type HomeData = {
   services: OurServicesProps | null
   projects: OurProjectsProps | null
   extra: ExtraSectionProps | null
+  heroStats: { experience?: string; projectCount?: number } | null
 }
 
 export default async function Home() {
@@ -66,7 +71,10 @@ export default async function Home() {
         primaryCta={bannerData?.primaryCta}
         cvButton={bannerData?.cvButton}
         image={bannerData?.image}
-        secondaryImage={bannerData?.secondaryImage}
+        experience={home?.heroStats?.experience}
+        projectCount={home?.heroStats?.projectCount}
+        storesBuilt={bannerData?.storesBuilt}
+        rating={testimonialData?.rating}
       />
       {/* Order alternates light / dark backgrounds.
           Keep it in sync with sanity/structure.ts → Home Page. */}

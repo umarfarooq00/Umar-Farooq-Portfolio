@@ -35,6 +35,13 @@ export interface BannerCta {
 }
 
 export interface BannerProps {
+  /** From About ("06+") and Proof of Work (number of projects), shown in the hero code window */
+  experience?: string
+  projectCount?: number
+  /** Banner → Stores Built, e.g. "100+" */
+  storesBuilt?: string
+  /** Client rating from Testimonials, e.g. 5 */
+  rating?: number
   pretitle?: string
   title?: string
   headingLines?: string[]

@@ -57,6 +57,13 @@ export default defineType({
       ],
     },
     {
+      name: 'storesBuilt',
+      title: 'Stores Built',
+      description: 'Shown in the hero code window, e.g. 100+',
+      type: 'string',
+      initialValue: '100+',
+    },
+    {
       name: 'cvButton',
       title: 'CV Button',
       type: 'object',

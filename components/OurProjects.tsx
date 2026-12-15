@@ -111,7 +111,7 @@ export default function OurProjects({ data }: { data?: OurProjectsProps } = {}) 
   }
 
   return (
-    <section className="bg-[#d3d3d345] py-10 md:py-20 text-[#111111]">
+    <section className="grid-lines bg-[#d3d3d345] py-10 md:py-20 text-[#111111]">
       <div className="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
         <div className="mb-14 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">

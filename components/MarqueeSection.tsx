@@ -10,7 +10,7 @@ export default function MarqueeSection({ items }: MarqueeSectionProps) {
   }
 
   return (
-    <section className="py-6">
+    <section className="grid-lines py-6">
       <div className="mx-auto px-4">
          <MarqueeText items={items} speed={25} />
       </div>

@@ -10,7 +10,7 @@ export default function AboutUs({
   link,
 }: AboutUsProps) {
   return (
-    <section className="relative overflow-hidden bg-white py-16 md:py-24">
+    <section className="grid-lines relative overflow-hidden bg-white py-16 md:py-24">
       <div className="mx-auto max-w-350 px-4">
         <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           {/* Portrait with offset outline frame + floating experience badge */}

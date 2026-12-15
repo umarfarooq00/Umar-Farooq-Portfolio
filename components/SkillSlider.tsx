@@ -15,7 +15,7 @@ export default function SkillSlider({ data }: { data?: SkillSliderProps | null }
   if (!skills.length) return null
 
   return (
-    <section className="bg-white py-10">
+    <section className="grid-lines bg-white py-10">
       <div className="mx-auto px-4">
         <Splide
           options={{

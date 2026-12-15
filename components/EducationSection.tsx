@@ -10,7 +10,7 @@ export default function EducationSection({ sectionTitle, cards = [] }: Education
   if (!items.length) return null
 
   return (
-    <section className="bg-[#f1f1f1] py-16 md:py-24">
+    <section className="grid-lines bg-[#f1f1f1] py-16 md:py-24">
       <div className="mx-auto max-w-275 px-4">
         <div className="mb-14 flex items-center justify-center gap-4 md:mb-20">
           <span className="block h-0.5 w-14 bg-black" />

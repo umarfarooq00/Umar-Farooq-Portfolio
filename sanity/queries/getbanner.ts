@@ -2,6 +2,7 @@ export const GET_BANNER = `*[_type == "siteBanner"][0]{
   pretitle,
   title,
   headingLines,
+  storesBuilt,
   description,
   image,
   secondaryImage,

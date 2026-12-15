@@ -4,7 +4,7 @@ export default function Page() {
   return (
     <main>
       {/* Intro */}
-      <section className="bg-white pt-14 pb-12 md:pt-20 md:pb-16">
+      <section className="grid-lines bg-white pt-14 pb-12 md:pt-20 md:pb-16">
         <div className="mx-auto max-w-350 px-4">
           <div className="mb-5 flex items-center gap-4">
             <span className="block h-0.5 w-14 bg-black" />
@@ -23,7 +23,7 @@ export default function Page() {
       <ContactForm />
 
       {/* Map */}
-      <section className="bg-white pb-16 md:pb-24">
+      <section className="grid-lines bg-white pb-16 md:pb-24">
         <div className="mx-auto max-w-350 px-4">
           <div className="overflow-hidden rounded-tl-none rounded-tr-4xl rounded-bl-4xl rounded-br-none border border-black/10">
             <iframe

@@ -13,7 +13,7 @@ export default function AboutUsBanner({
   experienceText,
 }: AboutUsBannerProps & { experienceText?: string }) {
   return (
-    <section className="relative overflow-hidden bg-white py-16 md:py-24">
+    <section className="grid-lines relative overflow-hidden bg-white py-16 md:py-24">
       <div className="mx-auto grid max-w-350 items-center gap-16 px-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         {/* Portrait with offset outline frame (same style as the homepage) */}
         {image ? (

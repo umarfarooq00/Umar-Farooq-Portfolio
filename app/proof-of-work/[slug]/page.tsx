@@ -131,7 +131,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 			) : null}
 
 			{/* ===== Case content ===== */}
-			<section className="bg-white py-20 md:py-28">
+			<section className="grid-lines bg-white py-20 md:py-28">
 				<div className="mx-auto grid max-w-350 gap-12 px-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
 					{/* Project facts (dark card, like the experience cards) */}
 					<aside className="self-start lg:sticky lg:top-28">
@@ -238,7 +238,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
 			{/* ===== Previous / next project ===== */}
 			{prev && next ? (
-				<section className="border-t border-black/10 bg-[#f1f1f1]">
+				<section className="grid-lines border-t border-black/10 bg-[#f1f1f1]">
 					<div className="mx-auto grid max-w-350 px-4 sm:grid-cols-2">
 						{[
 							{ item: prev, label: '← Previous Project', align: 'sm:text-left' },

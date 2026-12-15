@@ -103,7 +103,7 @@ export default function ContactForm() {
   }
 
   return (
-    <section className="bg-white pb-16 md:pb-24">
+    <section className="grid-lines bg-white pb-16 md:pb-24">
       <div className="mx-auto grid max-w-350 gap-10 px-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         {/* Contact details */}
         <div className="flex flex-col gap-4">

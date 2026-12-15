@@ -26,7 +26,7 @@ export default async function OurSkills() {
   return (
     <>
       {/* Intro */}
-      <section className="bg-white pt-14 pb-12 md:pt-20 md:pb-16">
+      <section className="grid-lines bg-white pt-14 pb-12 md:pt-20 md:pb-16">
         <div className="mx-auto max-w-350 px-4">
           <div className="mb-5 flex items-center gap-4">
             <span className="block h-0.5 w-14 bg-black" />
@@ -66,7 +66,7 @@ export default async function OurSkills() {
 
       {/* Skills grouped by category */}
       {groups.length ? (
-        <section className="bg-[#f1f1f1] py-16 md:py-24">
+        <section className="grid-lines bg-[#f1f1f1] py-16 md:py-24">
           <div className="mx-auto flex max-w-350 flex-col gap-16 px-4 md:gap-20">
             {groups.map((group, gi) => (
               <div key={group.category} className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12">

@@ -59,12 +59,12 @@ export default function Allprojects({ data }: { data?: AllProjectsProps } = {}) 
       </section>
 
       {/* ===== Brand marquee ===== */}
-      <section className="border-y border-black/10 bg-[#f1f1f1] py-6 md:py-8" aria-label="Brands">
+      <section className="grid-lines border-y border-black/10 bg-[#f1f1f1] py-6 md:py-8" aria-label="Brands">
         <MarqueeText items={projects.map((p) => p.title ?? '').filter(Boolean)} speed={35} />
       </section>
 
       {/* ===== Projects: zig-zag rows ===== */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="grid-lines bg-white py-16 md:py-24">
         <div className="mx-auto flex max-w-350 flex-col gap-24 px-4 md:gap-32">
           {projects.map((project, index) => {
             const flip = index % 2 === 1
