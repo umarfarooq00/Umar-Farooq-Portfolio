@@ -4,6 +4,12 @@ export const GET_TESTIMONIALS = `*[_type == "siteTestimonials"][0]{
   rating,
   reviewCount,
   testimonialCta{label, href},
+  videos[]{
+    _key,
+    "url": asset->url,
+    "mimeType": asset->mimeType,
+    "poster": poster.asset->url
+  },
   testimonials[]{
     quote,
     name,

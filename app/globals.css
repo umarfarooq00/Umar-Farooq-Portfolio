@@ -53,3 +53,9 @@ body {
     transform: translateX(-50%);
   }
 }
+
+/* Homepage projects: cards fade up when switching Shopify / WordPress tabs */
+@keyframes projects-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}

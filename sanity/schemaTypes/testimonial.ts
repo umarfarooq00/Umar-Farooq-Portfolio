@@ -37,8 +37,24 @@ export default defineType({
       ],
     },
     {
+      name: 'videos',
+      title: 'Client Videos',
+      description: 'Click "Add item" and upload a video (MP4 works best). Drag to reorder.',
+      type: 'array',
+      of: [
+        {
+          type: 'file',
+          title: 'Video',
+          options: {accept: 'video/*'},
+          // Cover frame shown before the video plays. Hidden so adding a video stays a one-step upload.
+          fields: [{name: 'poster', title: 'Cover', type: 'image', hidden: true}],
+        },
+      ],
+    },
+    {
       name: 'testimonials',
-      title: 'Testimonials',
+      title: 'Text Testimonials (old)',
+      hidden: true, // the homepage now shows Client Videos only
       type: 'array',
       of: [
         {

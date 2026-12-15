@@ -68,19 +68,19 @@ export default function Header({
             </Link>
           </div>
 
-          <nav className="hidden lg:flex items-center gap-15">
+          <nav className="hidden lg:flex items-center gap-6 mx-6 xl:gap-15">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-(--primary) text-[18px] font-bold hover:text-black"
+                className="text-(--primary) text-[15px] xl:text-[18px] font-bold hover:text-black whitespace-nowrap"
               >
                 {link.title}
               </Link>
             ))}
             {contactButton?.label && (
               <Link
-                href={contactButton.href ?? "/contact"}
+                href={contactButton.href ?? "/hire-me"}
                 className="lg:hidden ml-2 inline-flex items-center px-4 py-2 bg-(--primary) text-white rounded-md hover:opacity-95"
               >
                 {contactButton.label}
@@ -106,7 +106,7 @@ export default function Header({
           </nav>
           {contactButton?.label && (
             <Link
-              href={contactButton.href ?? "/contact"}
+              href={contactButton.href ?? "/hire-me"}
               className="hidden text-[18px] font-semibold lg:inline-flex items-center px-5 py-2 bg-(--primary) text-white rounded-tl-none rounded-tr-lg rounded-bl-lg rounded-br-none hover:opacity-95"
             >
               {contactButton.label}
@@ -198,7 +198,7 @@ export default function Header({
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="text-(--primary) text-[18px] font-bold hover:text-black"
+                className="text-(--primary) text-[15px] xl:text-[18px] font-bold hover:text-black whitespace-nowrap"
               >
                 {link.title}
               </Link>
@@ -206,7 +206,7 @@ export default function Header({
 
             {contactButton?.label && (
               <Link
-                href={contactButton.href ?? "/contact"}
+                href={contactButton.href ?? "/hire-me"}
                 onClick={() => setOpen(false)}
                 className="text-[18px] font-semibold flex rounded-md justify-center items-center px-5 py-3 bg-(--primary) text-white hover:opacity-95"
               >

@@ -38,13 +38,13 @@ export const structure: StructureResolver = (S) =>
             ])
         ),
 
-      // ========== WHO'S UMAR PAGE (/about) ==========
+      // ========== WHO'S UMAR PAGE (/whos-umar) ==========
       S.listItem()
         .id("about-us-page-settings")
         .title("Who's Umar Page")
         .child(
           S.list()
-            .title("Who's Umar Page · /about")
+            .title("Who's Umar Page · /whos-umar")
             .items([
               S.documentTypeListItem('siteAboutUsBanner').title('Meet Umar Banner'),
               S.documentTypeListItem('siteAboutUsEducation').title('Education'),
@@ -52,25 +52,25 @@ export const structure: StructureResolver = (S) =>
             ])
         ),
 
-      // ========== TECH & TOOLS PAGE (/skills) ==========
+      // ========== TECH & TOOLS PAGE (/tech-and-tools) ==========
       S.listItem()
         .id("our-skills-page-settings")
         .title("Tech & Tools Page")
         .child(
           S.list()
-            .title("Tech & Tools Page · /skills")
+            .title("Tech & Tools Page · /tech-and-tools")
             .items([
               S.documentTypeListItem('siteSkillSlider').title('Skills'),
             ])
         ),
 
-      // ========== PROOF OF WORK PAGE (/projects) ==========
+      // ========== PROOF OF WORK PAGE (/proof-of-work) ==========
       S.listItem()
         .id("projects-page-settings")
         .title("Proof of Work Page")
         .child(
           S.list()
-            .title("Proof of Work Page · /projects")
+            .title("Proof of Work Page · /proof-of-work")
             .items([
               S.documentTypeListItem('siteAllProjects').title('All Projects'),
             ])

@@ -8,9 +8,11 @@ export const GET_ALL_PROJECTS = `*[_type == "siteAllProjects"][0]{
   projects[] {
     title,
     "slug": slug.current,
+    accentColor,
+    tags,
     description,
     image {
-      asset->{_id, url},
+      asset->{_id, url, metadata { lqip, dimensions { width, height } }},
       hotspot
     },
     link { label, href }

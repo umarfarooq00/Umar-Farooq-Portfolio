@@ -79,6 +79,15 @@ export interface TestimonialItem {
   image?: TestimonialImage
 }
 
+export interface TestimonialVideo {
+  _key?: string
+  name?: string
+  role?: string
+  url?: string
+  mimeType?: string
+  poster?: string
+}
+
 export interface TestimonialProps {
   sectionTitle?: string
   sectionSubtitle?: string
@@ -86,6 +95,7 @@ export interface TestimonialProps {
   reviewCount?: number
   testimonialCta?: TestimonialCta
   testimonials?: TestimonialItem[]
+  videos?: TestimonialVideo[]
 }
 
 export interface MarqueeProps {
@@ -206,6 +216,10 @@ export interface OurProjectsProject {
     asset?: {
       url?: string
       _id?: string
+      metadata?: {
+        lqip?: string
+        dimensions?: { width?: number; height?: number }
+      }
     }
     hotspot?: unknown
   }
@@ -231,11 +245,20 @@ export interface AllProjectsProjectLink {
 export interface AllProjectsProject {
   title?: string
   slug?: string
+  accentColor?: string
+  tags?: string[]
+  industry?: string
+  about?: string
+  whatIBuilt?: string
   description?: string
   image?: {
     asset?: {
       url?: string
       _id?: string
+      metadata?: {
+        lqip?: string
+        dimensions?: { width?: number; height?: number }
+      }
     }
     hotspot?: unknown
   }

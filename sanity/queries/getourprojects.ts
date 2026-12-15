@@ -9,7 +9,7 @@ export const GET_OUR_PROJECTS = `*[_type == "siteOurProjects"][0]{
       "slug": slug.current,
       description,
       image {
-        asset->{_id, url},
+        asset->{_id, url, metadata { lqip, dimensions { width, height } }},
         hotspot
       },
       link { label, href }

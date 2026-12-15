@@ -13,7 +13,7 @@ export default function Banner({
   primaryCta,
   cvButton,
   image,
-  secondaryImage,
+  // secondaryImage (the old black shape) is no longer used: the portrait now has its own block
 }: BannerProps) {
   const lines = useMemo(() => headingLines?.filter(Boolean) ?? [], [headingLines]);
   const [lineIndex, setLineIndex] = useState(0);
@@ -49,91 +49,97 @@ export default function Banner({
 
   const safePrimaryCta = primaryCta?.href && primaryCta?.label
     ? primaryCta
-    : { label: "Let's Talk", href: "/contact" };
+    : { label: "Let's Talk", href: "/hire-me" };
   // CV button: opens the CV file uploaded in Sanity (Banner → CV Button) in a new tab.
   // Hidden until a file is uploaded.
   const cvFileUrl = cvButton?.fileUrl;
   const cvLabel = cvButton?.label || "View CV";
 
-  return (
-    <section className="relative overflow-hidden bg-white md:pt-10 pt-7 2xl:pb-32 lg:pb-32 sm:pb-72 pb-60 mb-6">
-      {(image || secondaryImage) && (
-        <div className="flex items-center justify-center absolute bottom-0 lg:bottom-24 2xl:bottom-12 left-0">
-          <div className="relative lg:min-w-96.25 2xl:min-w-125 sm:min-w-76.25 min-w-62.5 w-full 2xl:h-110 lg:h-85 sm:h-67.5 h-55">
-            {image && (
-              <div className="absolute right-0 bottom-0 w-[92%] z-9 ">
-                <img
-                  src={urlFor(image).width(597).height(653).url()}
-                  alt="Banner"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-            {secondaryImage && (
-              <div className="absolute left-0 bottom-0 lg:min-w-96.25 2xl:min-w-125 sm:min-w-76.25 min-w-62.5 w-full 2xl:h-113 lg:h-87.5 sm:h-69.5 h-56 z-8">
-                <img
-                  src={urlFor(secondaryImage).width(652).height(594).url()}
-                  alt="Banner secondary"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+  // Portrait: photo in the site's offset outline frame (same style as "Who's Umar"), with a status badge
+  const portrait = image ? (
+    <div className="group relative mx-auto mt-8 w-[calc(100%-1rem)] max-w-105 md:w-[calc(100%-1.25rem)] lg:mt-2 lg:ml-0 lg:max-w-none">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 translate-x-4 translate-y-4 rounded-tl-none rounded-tr-[40px] rounded-bl-[40px] rounded-br-none border border-(--primary) md:translate-x-5 md:translate-y-5"
+      />
+      {/* On hover the photo glides down into the outline frame */}
+      <div className="relative aspect-4/5 overflow-hidden rounded-tl-none rounded-tr-[40px] rounded-bl-[40px] rounded-br-none bg-[#f1f1f1] transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-4 group-hover:translate-y-4 md:group-hover:translate-x-5 md:group-hover:translate-y-5">
+        <img
+          src={urlFor(image).width(880).height(1100).auto('format').url()}
+          alt={title || 'Umar Farooq'}
+          width={880}
+          height={1100}
+          fetchPriority="high"
+          className="h-full w-full object-cover object-top"
+        />
+      </div>
 
+      {/* Availability badge */}
+      <div className="absolute -bottom-6 left-4 z-10 flex items-center gap-3 rounded-tl-none rounded-tr-2xl rounded-bl-2xl rounded-br-none border border-(--primary) bg-white px-5 py-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.12)] sm:-left-4">
+        <span className="relative flex h-3 w-3" aria-hidden="true">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22c55e] opacity-75" />
+          <span className="relative inline-flex h-3 w-3 rounded-full bg-[#22c55e]" />
+        </span>
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-black/80">Available for work</span>
+      </div>
+    </div>
+  ) : null
+
+  return (
+    <section className="relative overflow-hidden bg-white pt-7 pb-20 md:pt-10 lg:pb-28">
       <div className="max-w-350 mx-auto px-4 relative z-10">
-        <div className="">
-          <p className="text-sm uppercase tracking-[0.2em] mb-4 text-(--primary) font-semibold">
-            {pretitle}
-          </p>
-          <h1 className="text-5xl sm:text-6xl lg:text-[70px] xl:text-[85px] sm:mb-6 mb-4    font-bold tracking-widest text-(--primary)">
-            {animatedTitle}
-            {lines.length ? (
-              <span
-                className="ml-1 inline-block h-[0.85em] w-0.75 translate-y-[0.08em] animate-pulse bg-(--primary)"
-                aria-hidden="true"
-              />
-            ) : null}
-          </h1>
-          <div className="xl:w-[67%] lg:w-[65%] ml-auto">
+        <p className="text-sm uppercase tracking-[0.2em] mb-4 text-(--primary) font-semibold">
+          {pretitle}
+        </p>
+        <h1 className="text-5xl sm:text-6xl lg:text-[70px] xl:text-[85px] sm:mb-6 mb-4 font-bold tracking-widest text-(--primary)">
+          {animatedTitle}
+          {lines.length ? (
+            <span
+              className="ml-1 inline-block h-[0.85em] w-0.75 translate-y-[0.08em] animate-pulse bg-(--primary)"
+              aria-hidden="true"
+            />
+          ) : null}
+        </h1>
+
+        <div className="grid items-start gap-10 lg:items-center lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 xl:gap-20">
+          {/* Text first on mobile, photo on the left from lg */}
+          <div className="lg:order-2">
             <p className="section-description lg:max-w-212.5 text-black mb-8">
               {description}
             </p>
-            <div className="flex md:gap-4 gap-8 items-center flex-wrap ">
-              <div className="flex flex-wrap items-start gap-4">
-                <ButtonLink href={safePrimaryCta.href} variant="primary">
-                  {safePrimaryCta.label}
+            <div className="flex flex-wrap items-start gap-4">
+              <ButtonLink href={safePrimaryCta.href} variant="primary">
+                {safePrimaryCta.label}
+              </ButtonLink>
+              {cvFileUrl ? (
+                <ButtonLink href={cvFileUrl} variant="outline" newTab>
+                  {cvLabel}
                 </ButtonLink>
-                {cvFileUrl ? (
-                  <ButtonLink href={cvFileUrl} variant="outline" newTab>
-                    {cvLabel}
-                  </ButtonLink>
-                ) : null}
-              </div>
+              ) : null}
             </div>
-            <div className=" relative hidden lg:flex flex-col items-start mt-5">
+            <div className="relative hidden lg:flex flex-col items-start mt-10">
               <h2
-                className="2xl:text-[98px] xl:text-[80px] lg:text-[63px] text-[50px] font-bold tracking-tighter text-transparent"
+                className="whitespace-nowrap text-[50px] lg:text-[54px] xl:text-[70px] 2xl:text-[80px] font-bold tracking-tighter text-transparent"
                 style={{ WebkitTextStroke: "1px #333" }}
               >
-                {/* UI UX DESIGNER */}
                 FULL STACK DEV
               </h2>
               <h2
-                className="2xl:text-[98px] xl:text-[80px]  lg:text-[63px] text-[50px] font-bold tracking-tighter text-transparent select-none"
+                className="whitespace-nowrap text-[50px] lg:text-[54px] xl:text-[70px] 2xl:text-[80px] font-bold tracking-tighter text-transparent select-none"
+                aria-hidden="true"
                 style={{
                   WebkitTextStroke: "1px #ccc",
                   transform: "scaleY(-1)",
-                  maskImage:
-                    "linear-gradient(transparent, rgb(18 15 37 / 96%))",
-                  marginTop: "-40px",
+                  maskImage: "linear-gradient(transparent, rgb(18 15 37 / 96%))",
+                  marginTop: "-0.45em",
                 }}
               >
                 FULL STACK DEV
               </h2>
             </div>
           </div>
+
+          <div className="lg:order-1">{portrait}</div>
         </div>
       </div>
     </section>

@@ -13,7 +13,7 @@ export default async function AboutUsPage() {
     client.fetch<AboutUsBannerProps | null>(GET_ABOUT_US_BANNER),
     client.fetch<EducationSectionProps | null>(GET_ABOUT_US_EDUCATION),
     client.fetch<WorkExperienceProps | null>(GET_WORK_EXPERIENCE),
-    // Same "07+" value as the homepage "Who's Umar" section, so both stay in sync
+    // Same "06+" value as the homepage "Who's Umar" section, so both stay in sync
     client.fetch<string | null>(`*[_type == "siteAboutUs"][0].experienceText`),
   ])
 
